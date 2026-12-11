@@ -1,0 +1,89 @@
+<h2><%= titulo %></h2>
+<p class="subtitulo">Sección: <%= locals.seccion %></p>
+
+<% if (usuario) { %>
+  <div style="margin-bottom: 1.5rem; text-align: center;">
+    <a href="/reservas/nueva" class="boton boton-primario">Nueva reserva</a>
+  </div>
+<% } %>
+
+<section class="tarjeta-panel" style="max-width: 800px; margin: 0 auto 1.5rem auto;">
+  <form action="/reservas" method="get" aria-label="Consultar reservas" style="display: flex; flex-direction: column; gap: 1rem;">
+    <div style="display: flex; flex-direction: column; gap: 0.35rem;">
+      <label for="q"><strong>Buscar por estudiante</strong></label>
+      <input id="q" name="q" value="<%= criterios.q %>" maxlength="60" placeholder="Ej: Ana o A+B">
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 0.35rem;">
+      <label for="sala"><strong>Sala (valor exacto)</strong></label>
+      <input id="sala" name="sala" value="<%= criterios.sala %>" maxlength="80" list="opciones-sala" placeholder="Todas las salas">
+      <datalist id="opciones-sala">
+        <option value="Sala Norte"></option>
+        <option value="Sala Sur"></option>
+        <option value="Sala Multimedia"></option>
+      </datalist>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 0.35rem;">
+      <label for="orden"><strong>Ordenar por</strong></label>
+      <select id="orden" name="orden">
+        <option value="estudiante" <%= criterios.orden === "estudiante" ? "selected" : "" %>>Estudiante (A-Z)</option>
+        <option value="personas-asc" <%= criterios.orden === "personas-asc" ? "selected" : "" %>>Personas de menor a mayor</option>
+        <option value="personas-desc" <%= criterios.orden === "personas-desc" ? "selected" : "" %>>Personas de mayor a menor</option>
+      </select>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 0.35rem;">
+      <label for="limite"><strong>Resultados por página (1 a 20)</strong></label>
+      <input id="limite" name="limite" type="number" min="1" max="20" value="<%= criterios.limite %>">
+    </div>
+
+    <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 0.5rem;">
+      <button type="submit" class="boton boton-primario">Buscar</button>
+      <a href="/reservas" class="boton boton-secundario">Limpiar criterios</a>
+    </div>
+  </form>
+</section>
+
+<p style="text-align: center; margin-bottom: 1.5rem;">
+  <strong>Total de coincidencias:</strong> <%= resultado.total %>
+</p>
+
+<% if (reservas.length === 0) { %>
+  <section class="tarjeta-panel" style="max-width: 600px; margin: 0 auto; text-align: center;">
+    <% if (resultado.total === 0) { %>
+      <p>No hay coincidencias para estos criterios.</p>
+    <% } else { %>
+      <p style="margin-bottom: 1rem;">Esta página no tiene resultados. La consulta sí tiene coincidencias.</p>
+      <a href="<%= enlacePagina(1) %>" class="boton boton-secundario">Volver a la primera página</a>
+    <% } %>
+  </section>
+<% } else { %>
+  <section style="display: flex; flex-direction: column; gap: 1rem; max-width: 800px; margin: 0 auto;">
+    <% reservas.forEach((reserva) => { %>
+      <article class="tarjeta-panel">
+        <h3 style="margin-bottom: 0.5rem; color: var(--color-acento);"><%= reserva.estudiante %></h3>
+        <p><strong>Sala:</strong> <%= reserva.sala %></p>
+        <p><strong>Fecha:</strong> <%= reserva.fecha %> · <strong>Turno:</strong> <%= reserva.turno %></p>
+        <p><strong>Personas:</strong> <%= reserva.personas %></p>
+        <div style="margin-top: 1rem;">
+          <a href="/reservas/<%= reserva.id %>" class="boton boton-secundario">Ver detalle</a>
+        </div>
+      </article>
+    <% }) %>
+  </section>
+<% } %>
+
+<% if (resultado.paginas > 0 && resultado.pagina <= resultado.paginas) { %>
+  <nav aria-label="Páginas de resultados" style="margin-top: 1.5rem; text-align: center;">
+    <p style="margin-bottom: 0.75rem;">Página <%= resultado.pagina %> de <%= resultado.paginas %></p>
+    <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+      <% if (resultado.pagina > 1) { %>
+        <a href="<%= enlacePagina(resultado.pagina - 1) %>" class="boton boton-secundario">Anterior</a>
+      <% } %>
+      <% if (resultado.pagina < resultado.paginas) { %>
+        <a href="<%= enlacePagina(resultado.pagina + 1) %>" class="boton boton-secundario">Siguiente</a>
+      <% } %>
+    </div>
+  </nav>
+<% } %>

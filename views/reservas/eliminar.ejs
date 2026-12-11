@@ -1,0 +1,27 @@
+<h2><%= titulo %></h2>
+<p class="subtitulo">Sección: <%= locals.seccion %></p>
+
+<section class="tarjeta-panel" style="max-width: 600px; margin: 0 auto;">
+    <h3 style="margin-bottom: 1rem; color: var(--color-acento);">Confirmar eliminación</h3>
+    <p style="margin-bottom: 1rem;">Vas a eliminar esta reserva de forma permanente:</p>
+
+    <div style="display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.25rem;">
+        <p><strong>Estudiante:</strong> <%= reserva.estudiante %></p>
+        <p><strong>Sala:</strong> <%= reserva.sala %></p>
+        <p><strong>Fecha:</strong> <%= reserva.fecha %></p>
+        <p><strong>Turno:</strong> <%= reserva.turno %></p>
+        <p><strong>ID:</strong> <%= reserva.id %></p>
+    </div>
+
+    <p style="margin-bottom: 1.25rem;"><strong>Advertencia:</strong> esta acción es permanente y no se puede deshacer desde la aplicación.</p>
+
+    <% if (error) { %>
+        <p role="alert" style="margin-bottom: 1.25rem; color: #ff6b6b; font-weight: bold;"><%= error %></p>
+    <% } %>
+
+    <form action="/reservas/<%= reserva.id %>/eliminar" method="post" style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+        <input type="hidden" name="confirmar" value="si">
+        <button type="submit" class="boton boton-primario">Confirmar eliminación</button>
+        <a href="/reservas/<%= reserva.id %>" class="boton boton-secundario">Cancelar y conservar</a>
+    </form>
+</section>

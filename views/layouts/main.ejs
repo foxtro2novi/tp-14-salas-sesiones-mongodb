@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= titulo %></title>
+    <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body>
+    <header class="cabecera">
+        <h1>Sistema de Salas de Estudio</h1>
+        <nav class="navegacion" aria-label="Navegación principal">
+            <ul>
+                <li><a href="/">Inicio</a></li>
+                <li><a href="/reservas">Listado de Reservas</a></li>
+                <% if (usuario) { %>
+                    <li><a href="/reservas/nueva">Nueva Reserva</a></li>
+                    <li><span>Sesión: <%= usuario.email %></span></li>
+                    <li>
+                        <form action="/auth/salir" method="post" style="display: inline;">
+                            <button type="submit" class="boton boton-secundario">Cerrar sesión</button>
+                        </form>
+                    </li>
+                <% } else { %>
+                    <li><a href="/auth/registro">Crear cuenta</a></li>
+                    <li><a href="/auth/login">Iniciar sesión</a></li>
+                <% } %>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="contenedor">
+        <%- body %>
+    </main>
+
+    <footer class="pie-pagina">
+        <p>Práctica Educativa - Express y Middleware</p>
+        <p><small>Solicitud: <%= locals.solicitudId %></small></p>
+    </footer>
+</body>
+</html>
